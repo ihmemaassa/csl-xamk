@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" name-as-sort-order="all" initialize-with-hyphen="true" demote-non-dropping-particle="sort-only" default-locale="fi-FI">
+  <!-- Tunne lähdeohjeet - All for the references -->
+  <info>
+    <title>Kaakkois-Suomen Ammattikorkeakoulu (author-date/Harvard, Suomi)</title>
+    <title-short>XAMK</title-short>
+    <id>http://www.zotero.org/styles/kaakkois-suomen-ammattikorkeakoulu</id>
+    <link href="http://www.zotero.org/styles/kaakkois-suomen-ammattikorkeakoulu" rel="self"/>
+    <link href="https://libguides.xamk.fi/c.php?g=675570&amp;p=4809736" xml:lang="fi" rel="documentation"/>
+    <category citation-format="author-date"/>
+    <category field="engineering"/>
+    <updated>2026-02-19T16:48:56+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+
+<!-- Koulukohtaiset muutokset lokalisaatiossa -->
+  <locale xml:lang="fi">
+    <terms>
+      <term name="no date">s.a.</term>
+    </terms>
+  </locale>
+
+<!-- MAKROT -->
+<!-- Kirjoittaja lähdeluettelossa -->
+  <macro name="author-bib">
+    <names variable="author">
+      <name and="symbol" delimiter-precedes-et-al="never" delimiter-precedes-last="never" et-al-min="19" et-al-use-first="19" initialize-with=". " name-as-sort-order="all"/>
+        <substitute>
+          <text variable="publisher"/>
+          <text macro="title"/>
+          <names variable="editor"/>
+          <text variable="collection-title"/>
+        </substitute>
+      </names>
+  </macro>
+
+<!-- Kirjoittaja tekstiviitteessä -->
+  <macro name="author-cit">
+    <names variable="author">
+      <name form="short" and="symbol" delimiter-precedes-et-al="never" delimiter-precedes-last="never" et-al-min="3" et-al-use-first="1"  et-al-subsequent-min="3" et-al-subsequent-use-first="1" initialize="false"/>
+      <substitute>
+        <text variable="publisher"/>
+        <text variable="title" />
+        <names variable="editor"/>
+        <text variable="collection-title"/>
+      </substitute>
+    </names>
+  </macro>
+
+<!-- Järjestys kirjoittjan mukaan lähdeluettelossa -->
+  <macro name="sort-author">
+    <names variable="author">
+      <name form="long"/>
+      <substitute>
+        <names variable="editor">
+          <name form="long"/>
+        </names>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+
+<!-- Julkaisuvuosi -->
+  <macro name="published-year">
+    <choose>
+      <if type="legislation">
+      </if>
+      <else-if match="any" variable="issued">
+        <date date-parts="year" form="numeric" variable="issued"/>
+      </else-if>
+      <else>
+        <text term="no date"/>
+      </else>
+    </choose>
+  </macro>
+
+<!-- Otsikko -->
+  <macro name="title">
+    <choose>
+      <if type="legislation">
+      </if>
+      <else>
+        <text variable="title"/>
+      </else>
+    </choose>
+  </macro>
+
+<!-- Julkaisutiedot (aineistotyypin mukaan) -->
+  <macro name="publisher">
+    <group delimiter=". ">
+    <choose>
+      <!-- artikkeli tiedejulkaisussa -->
+      <if type="article-journal" match="any">
+        <group delimiter=" " suffix="">
+          <text variable="container-title" font-style="italic"/>
+            <group suffix=", ">
+              <choose>
+                <if variable="issue">
+                  <text variable="issue"/>
+                </if>
+                <else-if variable="issue" match="none">
+                  <text variable="volume"/>
+                </else-if>
+              </choose>
+            </group>
+          <text variable="page"/>
+        </group>
+      </if>
+      <!-- konferenssijulkaisu -->
+      <else-if type="paper-conference" match="any">
+        <group delimiter=" ">
+          <text variable="event" suffix=". "/>
+          <text variable="event-place" suffix=","/>
+          <text variable="page"/>
+        </group>
+      </else-if>
+      <!-- verkkosivu -->
+      <else-if type="webpage" match="any">
+        <group delimiter=". ">
+          <text variable="publisher"/>
+        </group>
+      </else-if>
+      <!-- opinnäyte, gradu, väikkäri -->
+      <else-if type="thesis">
+        <group delimiter=". ">
+          <text variable="publisher"/>
+          <text variable="publisher-place"/>
+          <text variable="genre" text-case="capitalize-first"/>
+          <group delimiter=" ">
+            <text variable="collection-title"/>
+            <text variable="collection-number"/>
+          </group>
+        </group>
+      </else-if>
+      <!-- kirja -->
+      <else-if type="book ebook ekirja">
+        <group delimiter=". ">
+          <text variable="edition"/>
+          <text term="edition"/>
+        </group>
+        <group delimiter=": ">
+          <text variable="publisher-place"/>
+          <text variable="publisher"/>
+        </group>
+      </else-if>
+    </choose>
+    </group>
+  </macro>
+
+<!-- Dokumenttityyppi -->
+  <macro name="doctype">
+    <choose>
+      <if type="book legislation" match="any">
+      </if>
+      <else-if variable="ISBN" type="ebook ekirja" match="any"> <!-- Extra-kenttään 'type: ebook/ekirja' -->
+        <text value="E-kirja"/>
+      </else-if>
+      <else-if type="paper-conference thesis" match="any">
+        <text value="PDF-dokumentti"/>
+      </else-if>
+      <else-if type="article-journal">
+        <text value="Verkkolehti"/>
+      </else-if>
+      <else-if variable="URL">
+        <text value="WWW-dokumentti"/>
+      </else-if>
+    </choose>
+  </macro>
+
+<!-- Viitattu (pvm = lisätty zoteroon) -->
+  <macro name="cited">
+    <group delimiter=" " prefix="[" suffix="]">
+      <text term="cited" text-case="lowercase" />
+        <date variable="accessed" form="numeric"/>
+    </group>
+  </macro>
+
+<!-- Saatavuus (aineistotyypin mukaan) -->
+  <macro name="access">
+    <group delimiter=". ">
+      <choose>
+        <!-- Lakiteksti, ei saatavuutta -->
+        <if type="legislation book">
+        </if>
+        <!-- saatavissa, URL/URN -->
+        <else-if variable="URL">        
+          <group delimiter=": ">
+            <text term="available at" text-case="capitalize-first"/>
+            <text variable="URL"/>
+          </group>
+          <text macro="cited"/>
+        </else-if>
+        <!-- saatavissa, DOI -->
+        <else-if variable="DOI">
+          <group delimiter=": ">
+            <text term="available at" text-case="capitalize-first"/>
+            <text variable="DOI" prefix="https://doi.org/"/>
+          </group>
+          <text macro="cited"/>
+        </else-if>    
+      </choose>
+    </group>
+  </macro>
+
+<!-- Lakitekstit -->
+  <macro name="laws-cit">
+    <choose>
+    <if type="legislation">
+      <group>
+        <text variable="title" suffix=" "/>
+        <date form="numeric" variable="issued" suffix="/"/>
+        <number variable="volume number" match="any"/>
+        <text variable="locator"/>
+      </group>
+    </if>
+    </choose>
+  </macro>
+
+  <macro name="laws-bib">
+    <choose>
+    <if type="legislation">
+      <group>
+        <text variable="title" suffix=" "/>
+        <date form="numeric" variable="issued" suffix="/"/>
+        <number variable="volume number" match="any"/>
+      </group>
+    </if>
+    </choose>
+  </macro>    
+
+
+<!-- LÄHDEVIITTEEN RAKENNE -->
+   <citation et-al-subsequent-min="3" et-al-subsequent-use-first="1" disambiguate-add-names="true" disambiguate-add-givenname="false" disambiguate-add-year-suffix="true" givenname-disambiguation-rule="primary-name">
+     <layout delimiter="; " prefix="(" suffix=")">
+      <text macro="laws-cit"/>
+      <choose>
+        <if variable="author publisher editor" match="any">
+          <group delimiter=", ">
+            <group delimiter=" ">
+              <text macro="author-cit"/>
+              <text macro="published-year"/>
+            </group>
+            <text variable="locator"/> <!-- sivunumero(t) -->
+          </group>
+        </if>
+        <else>
+          <group delimiter=", ">
+            <group delimiter=" ">
+              <text macro="title" strip-periods="false"/>
+              <text macro="published-year"/>
+            </group>
+            <text variable="locator"/>
+          </group>
+        </else>
+      </choose>
+    </layout>
+  </citation>
+
+<!-- LÄHDELUETTELON RAKENNE -->
+  <bibliography>
+    <!-- Järjestä kirjoittajan, vuoden ja otsikon perusteella -->
+     <sort>
+      <key macro="sort-author"/>
+      <key variable="issued"/>
+      <key variable="title"/>
+    </sort>
+    <!-- Luettelomerkinnän rakentuminen -->
+    <layout suffix=".">
+      <text macro="laws-bib"/>   
+      <group delimiter=". ">
+        <!-- Kirjoittaja, vuosi ja otsikko -->
+        <text macro="author-bib"/>
+        <text macro="published-year"/>
+        <text macro="title"/>
+        <!-- Julkaisutiedot (tyypin mukaan) -->
+        <text macro="publisher"/>
+        <!-- Saatavuustiedot (tyypin mukaan) -->
+        <text macro="doctype"/>
+        <text macro="access"/>
+      </group>
+    </layout>
+  </bibliography>
+</style>
