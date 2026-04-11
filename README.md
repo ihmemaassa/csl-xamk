@@ -19,6 +19,6 @@ zoteron käyttöä kannattaa harjotella ennen opparia, siinä on paljon 'ominais
 tämä on kaukana valmiista, ilmota aina kun joku puuttuu tai on väärin. tarkista aina mitä se tuuttasi ulos!
 Jos/kun löytyy korjattavaa tai lisättävää niin tee issue, pysyy homma ehkä jotenki hanskassa
 
-[CSL docs](https://docs.citationstyles.org/en/stable/index.html)
-[Visual CSL Editor](https://editor.citationstyles.org/visualEditor/)
+[CSL docs](https://docs.citationstyles.org/en/stable/index.html)   
+[Visual CSL Editor](https://editor.citationstyles.org/visualEditor/)   
 zotero - cls mappings [1](https://aurimasv.github.io/z2csl/typeMap.xml) [2](https://z2c.netlify.app/itemType#artwork) [3](https://rawcdn.githack.com/POBrien333/zot2csl/1ebc3b5199b4e256d86b8feaa068a51d710f9e88/zot2csl_html/zotero_schema_output.html#statute) [4](https://github.com/southbam/CSL-to-Zotero-Mapping/tree/main) (samoja, josko joku olis vielä olemassa kun tarvii)
